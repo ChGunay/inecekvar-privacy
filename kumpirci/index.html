@@ -170,57 +170,262 @@
 </header>
 <h1 id="gizlilik-politikası">Gizlilik politikası</h1>
 <h2 id="türkçe">Türkçe</h2>
-<p>Son güncelleme 28 Kasım 2026 · Sürüm 1.2.2</p>
-<p><strong>KUMPİRCİ!</strong> (“oyun”) kişisel veri toplamaz ve hesap
-açtırmaz.</p>
+<p>Son güncelleme 28 Kasım 2026 · Android ve iOS paketi
+<code>com.olooo.kumpirci</code></p>
+<p><strong>KUMPİRCİ!</strong> (“oyun”) hesap açtırmaz; adını, e-posta
+adresini ya da başka iletişim bilgini istemez. Oyun, iyileştirme için
+anonim kullanım istatistiği gönderir (kapatılabilir), hata bildirimini
+yalnız sen gönderirsen alır ve reklamları Google AdMob ile gösterir.</p>
+<h3 id="cihazda-tutulanlar">Cihazda tutulanlar</h3>
 <ul>
-<li><strong>Cihazda tutulanlar:</strong> Oyun ilerlemesi (gün, oyun
-parası, yıldızlar, geliştirmeler, ayarlar) yalnız cihazında, oyunun kendi
-klasöründe bir kayıt dosyasında tutulur. Bu veri bize ya da başka birine
-gönderilmez. Cihazının kendi yedekleme özelliği açıksa kayıt, cihaz
-yedeğine dahil olabilir. Uygulamayı silmek kaydı siler.</li>
-<li><strong>Reklam.</strong> Android ve iOS’ta reklamlar Google AdMob ile
-gösterilir. AdMob, iznine göre reklam kimliğini, cihaz verilerini ve kullanım
-verilerini işleyebilir. iOS’ta reklam kimliği yalnız Apple’ın “İzlenme”
-izni verilirse kullanılır. Google bunu gerektirdiğinde tercihlerini
+<li><strong>Oyun kaydı:</strong> Oyun ilerlemesi (gün, oyun parası,
+yıldızlar, geliştirmeler, ayarlar) cihazında, oyunun kendi klasöründe
+bir kayıt dosyasında tutulur. Kayıt kendiliğinden gönderilmez; yalnız
+sen hata bildirimi gönderirsen kopyası bildirime eklenir. Cihazının
+kendi yedekleme özelliği açıksa kayıt, cihaz yedeğine dahil olabilir.
+Uygulamayı silmek kaydı siler.</li>
+<li><strong>Oyun günlüğü:</strong> Oyun, cihazda kısa bir olay ve hata
+günlüğü tutar. Günlüğün son satırları cihazdan yalnız sen hata bildirimi
+gönderdiğinde çıkar.</li>
+</ul>
+<h3 id="anonim-kullanım-istatistiği">Anonim kullanım istatistiği</h3>
+<ul>
+<li><strong>Açık ya da kapalı:</strong> Varsayılan olarak açıktır;
+Ayarlar &gt; Destek &gt; “İstatistik gönder: AÇIK/KAPALI” anahtarıyla
+kapatılır.</li>
+<li><strong>Nereye:</strong> Geliştiricinin kendi sunucusu
+<code>https://oyun-api.hgo.world</code>. Bağlantı Cloudflare üzerinden
+geçer; sunucu Contabo GmbH tarafından Almanya’da barındırılır, yani veri
+yurt dışına aktarılır. Bağlantı TLS ile şifrelidir.</li>
+<li><strong>Ne gönderilir:</strong> İlk açılış, oturumlar (uygulamanın
+açılması), ekran adları, oyun olayları (gün başladı ve bitti: gün, semt,
+kazanç, hedef, yıldız, hizmet verilen, memnun ve kızgın ayrılan müşteri
+sayısı; eğitimin bitmesi; oyun parasıyla geliştirme alımı ve yeni semt
+açma; reklamın sonucu), hata kayıtları (kısa ileti, dosya:satır),
+beklenmedik kapanma ve hata bildirimi gönderildiği bilgisi; bunlarla
+birlikte oyun sürümü, platform, işletim sistemi sürümü, cihaz modeli ve
+dil. Ülke, bağlantıdan Cloudflare tarafından çıkarılır.</li>
+<li><strong>Rastgele kurulum kodu:</strong> Bilgiler, oyun ilk
+açıldığında üretilen rastgele bir kodla (128 bit) gönderilir. Kod oyunun
+klasöründe, kayıttan ayrı bir dosyada tutulur. Reklam kimliği ya da
+cihaz kimliği değildir; başka bir uygulamayla ya da reklam verisiyle
+birleştirilmez ve takip (tracking) için kullanılmaz. Kodun ilk sekiz
+hanesi Destek panelinde “Destek kodu” olarak görünür.</li>
+<li><strong>IP adresi:</strong> Saklanmaz; yalnız ağ iletişimi, kötüye
+kullanıma karşı istek sınırlama ve ülkenin çıkarılması için o an
+kullanılır.</li>
+<li><strong>İnternet yokken:</strong> İstatistik cihazda bekler,
+bağlantı gelince gönderilir.</li>
+<li><strong>Kapatınca:</strong> Cihazda bekleyen istatistik silinir ve
+sunucu bu kurulumun bütün verisini (koda bağlı hata bildirimleri dahil)
+siler. Yeniden açarsan yeni bir kod üretilir; eski veriyle
+bağlanmaz.</li>
+</ul>
+<h3 id="hata-bildirimi">Hata bildirimi</h3>
+<ul>
+<li>Destek panelindeki ya da oyun sırasında Duraklat menüsündeki “Hata
+bildir” ile açılan formda yalnız sen GÖNDER’e basarsan gönderilir;
+istatistik kapalıyken de çalışır.</li>
+<li><strong>Ne gönderilir:</strong> Seçtiğin konu, yazdığın metin,
+isteğe bağlı e-posta adresin (yalnız sana yanıt vermek için), cihaz
+modeli ve işletim sistemi sürümü, o anki oyun durumu (ekran, gün, semt,
+kasadaki oyun parası gibi), oyun kaydının bir kopyası, oyun günlüğünün
+son 200 satırı, son 50 oyun olayı ve seçili bırakırsan oyun ekranının
+görüntüsü. Ekran görüntüsü, form Duraklat menüsünden açıldığında seçili
+gelir, küçük resim olarak gösterilir ve seçimi kaldırılabilir. Form,
+eklenecekleri göndermeden önce listeler.</li>
+<li>İstatistik açıksa bildirim kurulum koduna bağlanır; kapalıysa
+bağlanmaz. Gönderince bir bildirim numarası gösterilir.</li>
+<li>İnternet yokken bildirim cihazda bekler (en çok 5 bildirim) ve
+bağlantı gelince gönderilir.</li>
+</ul>
+<h3 id="saklama-süresi">Saklama süresi</h3>
+<ul>
+<li>Ham istatistik olayları: 180 gün.</li>
+<li>Günlük etkinlik özetleri: 760 gün.</li>
+<li>Hata kayıtları ve hata bildirimleri: 365 gün.</li>
+</ul>
+<h3 id="hukuki-dayanak-ve-hakların">Hukuki dayanak ve hakların</h3>
+<ul>
+<li>İstatistik, oyunu iyileştirme ve hataları düzeltme meşru menfaatine
+(KVKK m. 5/2-f, GDPR m. 6/1-f), hata bildirimi ayrıca senin gönderme
+isteğine dayanır. İstatistiğe itiraz etmenin yolu “İstatistik gönder”
+anahtarını kapatmaktır.</li>
+<li>KVKK m. 11 ve GDPR kapsamındaki hakların (bilgi isteme, erişim,
+düzeltme, silme, işlemeye itiraz) için aşağıdaki e-posta adresine
+yazabilirsin.</li>
+<li>Veriler satılmaz ve reklam amacıyla kimseyle paylaşılmaz. Cloudflare
+(bağlantı, ülkenin çıkarılması) ve Contabo GmbH (sunucu barındırma)
+geliştirici adına çalışan hizmet sağlayıcılardır.</li>
+</ul>
+<h3 id="silme">Silme</h3>
+<ul>
+<li><strong>İstatistik:</strong> Anahtarı kapatmak cihazda bekleyeni
+siler ve sunucudaki bütün kurulum verisini sildirir.</li>
+<li><strong>E-postayla:</strong> Destek kodunla ya da bildirim
+numarasıyla <a href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a>
+adresine yaz; ilgili veri silinir.</li>
+</ul>
+<h3 id="reklam">Reklam</h3>
+<ul>
+<li>Android ve iOS’ta reklamlar Google AdMob ile gösterilir. AdMob,
+iznine göre reklam kimliğini, cihaz verilerini ve kullanım verilerini
+işleyebilir. iOS’ta reklam kimliği yalnız Apple’ın “İzlenme” izni
+verilirse kullanılır. Google bunu gerektirdiğinde tercihlerini
 Ayarlar’daki <strong>Gizlilik seçenekleri</strong> düğmesinden
-değiştirebilirsin.
-<a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
-<li><strong>İzinler.</strong> Reklam göstermek için internet kullanılır.
-Oyun internetsiz de oynanır. Kamera, mikrofon, konum ya da kişi listesi
-izni istenmez.</li>
-<li><strong>Çocuklar:</strong> Oyun kimseden, 13 yaş altındakiler dahil,
-kişisel veri toplamaz.</li>
-<li><strong>Değişiklikler:</strong> Politika değişirse bu sayfa
-güncellenir.</li>
-<li><strong>İletişim:</strong> <a href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a></li>
+değiştirebilirsin. <a href="https://policies.google.com/privacy">Google
+Gizlilik Politikası</a></li>
+</ul>
+<h3 id="internet-ve-izinler">İnternet ve izinler</h3>
+<ul>
+<li>Oyun internetsiz de oynanır. İnternet reklam, anonim kullanım
+istatistiği (Ayarlar &gt; Destek’ten kapatılır) ve senin gönderdiğin
+hata bildirimi için kullanılır. Kamera, mikrofon, konum ya da kişi
+listesi izni istenmez.</li>
+</ul>
+<h3 id="çocuklar">Çocuklar</h3>
+<ul>
+<li>Oyun 13 yaşın altındaki çocuklara yönelik değildir ve onlardan
+bilerek veri toplamaz.</li>
+</ul>
+<h3 id="değişiklikler-ve-iletişim">Değişiklikler ve iletişim</h3>
+<ul>
+<li>Politika değişirse bu sayfa güncellenir.</li>
+<li><strong>Geliştirici ve veri sorumlusu:</strong> Xenax · Kötekli,
+Muğla, Türkiye · <a
+href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a></li>
 </ul>
 <section lang="en">
 <h2 id="english">English</h2>
-<p>Last updated November 28, 2026 · Version 1.2.2</p>
-<p><strong>KUMPİRCİ!</strong> (“the game”) collects no personal data and
-requires no account.</p>
+<p>Last updated November 28, 2026 · Android and iOS package
+<code>com.olooo.kumpirci</code></p>
+<p><strong>KUMPİRCİ!</strong> (“the game”) requires no account and never
+asks for your name, email address or other contact details. The game
+sends anonymous usage statistics to improve itself (you can turn this
+off), receives bug reports only when you send them, and shows ads
+through Google AdMob.</p>
+<h3 id="stored-on-your-device">Stored on your device</h3>
 <ul>
-<li><strong>Stored on your device:</strong> Game progress (day, in-game
-money, stars, upgrades, settings) is stored only on your device in the
-game’s own folder. It is never sent to us or anyone else. If your
-device’s own backup is enabled, the save may be included in that backup.
-Uninstalling the app deletes it.</li>
-<li><strong>Ads.</strong> Google AdMob serves ads on Android and iOS.
-Depending on your consent, AdMob may process your advertising ID, device data
-and usage data. On iOS the advertising identifier is used only if you allow
-tracking in Apple’s prompt. When Google requires privacy options, you can
-change your choices via <strong>Gizlilik seçenekleri</strong> (Privacy
-options) in Settings.
-<a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-<li><strong>Permissions.</strong> Ads use the internet. You can play
-offline. No camera, microphone, location or contacts permission is
-requested.</li>
-<li><strong>Children:</strong> The game collects no personal data from
-anyone, including children under 13.</li>
-<li><strong>Changes:</strong> If this policy changes, this page will be
-updated.</li>
-<li><strong>Contact:</strong> <a href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a></li>
+<li><strong>Save file:</strong> Game progress (day, in-game money,
+stars, upgrades, settings) is stored on your device in a save file in
+the game’s own folder. The save is not sent on its own; a copy is
+attached only if you send a bug report. If your device’s own backup is
+enabled, the save may be included in that backup. Uninstalling the app
+deletes it.</li>
+<li><strong>Game log:</strong> The game keeps a short event and error
+log on the device. Its last lines leave the device only when you send a
+bug report.</li>
+</ul>
+<h3 id="anonymous-usage-statistics">Anonymous usage statistics</h3>
+<ul>
+<li><strong>On or off:</strong> On by default; turn it off in Settings
+(“Ayarlar”) &gt; Support (“Destek”) &gt; “Send statistics” (“İstatistik
+gönder: AÇIK/KAPALI”).</li>
+<li><strong>Where:</strong> The developer’s own server
+<code>https://oyun-api.hgo.world</code>. The connection goes through
+Cloudflare; the server is hosted by Contabo GmbH in Germany, so data is
+transferred abroad. The connection is encrypted with TLS.</li>
+<li><strong>What is sent:</strong> First launch, sessions (app opens),
+screen names, game events (day started and finished: day, district,
+earnings, target, stars, numbers of customers served, happy and leaving
+angry; finishing the tutorial; upgrades bought and new districts opened
+with game money; the result of an ad), error logs (short message,
+file:line), unexpected shutdowns and the fact that a bug report was
+sent; together with the game version, platform, operating system
+version, device model and language. The country is derived from the
+connection by Cloudflare.</li>
+<li><strong>Random install code:</strong> The data is sent with a random
+code (128 bits) created when the game is first opened. The code is kept
+in the game’s folder, in a file separate from the save. It is not the
+advertising ID or a device ID; it is not combined with any other app or
+with advertising data, and it is not used for tracking. The first eight
+characters are shown in the Support panel as your “Destek kodu” (support
+code).</li>
+<li><strong>IP address:</strong> Not stored; it is used only momentarily
+for network communication, rate limiting against abuse and deriving the
+country.</li>
+<li><strong>When offline:</strong> Statistics wait on the device and are
+sent when a connection is available.</li>
+<li><strong>Turning it off:</strong> Deletes pending statistics on the
+device, and the server deletes all data of this install (including bug
+reports linked to the code). If you turn it on again, a new code is
+created and is not linked to the old data.</li>
+</ul>
+<h3 id="bug-reports">Bug reports</h3>
+<ul>
+<li>Sent only if you press SEND (“GÖNDER”) in the form opened with “Hata
+bildir” (report a bug) in the Support panel or in the pause menu during
+play; this works even when statistics are off.</li>
+<li><strong>What is sent:</strong> The topic you choose, the text you
+write, your email address if you add it (used only to reply to you),
+device model and operating system version, the current game state (such
+as screen, day, district and in-game money), a copy of the game save,
+the last 200 lines of the game log, the last 50 game events and, if you
+leave it selected, a screenshot of the game screen. The screenshot is
+selected by default when the form is opened from the pause menu, is
+shown as a thumbnail and can be deselected. The form lists what will be
+attached before you send.</li>
+<li>If statistics are on, the report is linked to your install code; if
+they are off, it is not. After sending, a report number is shown.</li>
+<li>Without a connection, the report waits on the device (at most 5
+reports) and is sent when a connection is available.</li>
+</ul>
+<h3 id="retention">Retention</h3>
+<ul>
+<li>Raw statistics events: 180 days.</li>
+<li>Daily activity summaries: 760 days.</li>
+<li>Error logs and bug reports: 365 days.</li>
+</ul>
+<h3 id="legal-basis-and-your-rights">Legal basis and your rights</h3>
+<ul>
+<li>Statistics are based on our legitimate interest in improving the
+game and fixing bugs (KVKK Art. 5(2)(f), GDPR Art. 6(1)(f)); bug reports
+are also based on your request when you send one. You can object to
+statistics by turning off the “Send statistics” switch.</li>
+<li>For your rights under KVKK Art. 11 and the GDPR (information,
+access, rectification, erasure, objection to processing), write to the
+email address below.</li>
+<li>Data is not sold and not shared with anyone for advertising.
+Cloudflare (connection, deriving the country) and Contabo GmbH (server
+hosting) are service providers working on the developer’s behalf.</li>
+</ul>
+<h3 id="deletion">Deletion</h3>
+<ul>
+<li><strong>Statistics:</strong> Turning the switch off deletes pending
+data on the device and has all install data on the server deleted.</li>
+<li><strong>By email:</strong> Write to <a
+href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a> with your support
+code or report number, and the related data will be deleted.</li>
+</ul>
+<h3 id="ads">Ads</h3>
+<ul>
+<li>Google AdMob serves ads on Android and iOS. Depending on your
+consent, AdMob may process your advertising ID, device data and usage
+data. On iOS the advertising identifier is used only if you allow
+tracking in Apple’s prompt. When Google requires privacy options, you
+can change your choices via <strong>Gizlilik seçenekleri</strong>
+(Privacy options) in Settings. <a
+href="https://policies.google.com/privacy">Google Privacy
+Policy</a></li>
+</ul>
+<h3 id="internet-and-permissions">Internet and permissions</h3>
+<ul>
+<li>The game can be played offline. The internet is used for ads,
+anonymous usage statistics (turn off in Settings &gt; Support) and bug
+reports that you send. No camera, microphone, location or contacts
+permission is requested.</li>
+</ul>
+<h3 id="children">Children</h3>
+<ul>
+<li>The game is not directed at children under 13 and does not knowingly
+collect data from them.</li>
+</ul>
+<h3 id="changes-and-contact">Changes and contact</h3>
+<ul>
+<li>If this policy changes, this page will be updated.</li>
+<li><strong>Developer and data controller:</strong> Xenax · Kötekli,
+Muğla, Türkiye · <a
+href="mailto:srkinf7@gmail.com">srkinf7@gmail.com</a></li>
 </ul>
 </section>
 </body>
